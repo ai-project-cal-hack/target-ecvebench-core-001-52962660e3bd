@@ -39,12 +39,20 @@ func (s *Session) NewFar(id uint32, farInfo ebpf.FarInfo) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
+	if s.fars == nil {
+		s.fars = make(map[uint32]ebpf.FarInfo)
+	}
+
 	s.fars[id] = farInfo
 }
 
 func (s *Session) UpdateFar(id uint32, farInfo ebpf.FarInfo) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+
+	if s.fars == nil {
+		s.fars = make(map[uint32]ebpf.FarInfo)
+	}
 
 	s.fars[id] = farInfo
 }
@@ -66,6 +74,10 @@ func (s *Session) RemoveFar(id uint32) {
 func (s *Session) PutPDR(id uint32, info SPDRInfo) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+
+	if s.pdrs == nil {
+		s.pdrs = make(map[uint32]SPDRInfo)
+	}
 
 	s.pdrs[id] = info
 }
@@ -122,6 +134,10 @@ func (s *Session) ListFARs() map[uint32]ebpf.FarInfo {
 func (s *Session) NewQer(id uint32, qerInfo ebpf.QerInfo) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+
+	if s.qers == nil {
+		s.qers = make(map[uint32]ebpf.QerInfo)
+	}
 
 	s.qers[id] = qerInfo
 }
